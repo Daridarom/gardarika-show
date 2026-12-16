@@ -310,6 +310,23 @@ header .order{font-size:clamp(14px,1.08vw,20px);gap:.65em;padding-inline:1.55em}
 .scene{display:block;position:relative;overflow:hidden;border-radius:10px;background:#0a1321;aspect-ratio:1.5}
 .scenes article:nth-child(3n + 2) .scene{aspect-ratio:calc(1.5 / 1.45)}
 .scene img{height:100%;object-fit:cover;transition:transform .65s}
+/* Two consecutive views of the projection. Keep the stage in the same position. */
+#technology .next-drawing{position:absolute;inset:0;clip-path:inset(0 0 0 100%)}
+#technology .scene::before{content:"";position:absolute;inset:0 auto 0 0;z-index:1;width:100%;border-left:2px solid #d5ffff;box-shadow:-4px 0 17px #1ceeff,inset 4px 0 17px #1ceeff;transform:translateX(105%);opacity:0;pointer-events:none}
+#technology .scene .icon{z-index:2}
+@media(prefers-reduced-motion:no-preference){
+  #technology .turn .next-drawing,#technology .turn::before{animation:page-turn 1.72s cubic-bezier(.5,0,.4,1) 1.25s 2 alternate}
+  #technology .turn::before{animation-name:page-light}
+  @keyframes page-turn{
+    0%{clip-path:inset(0 0 0 100%)}
+    36%,100%{clip-path:inset(0)}
+  }
+  @keyframes page-light{
+    0%{transform:translateX(100%);opacity:0}
+    5%,31%{opacity:1}
+    36%,100%{transform:translateX(0);opacity:0}
+  }
+}
 .scenes article:nth-child(2) img{object-position:center 21%}
 .scenes article:nth-child(5) img{object-position:center 34%}
 .scene .icon{position:absolute;right:13px;bottom:13px;color:white;width:32px;height:32px;background:#02132196;padding:7px;border:1px solid #fff5;border-radius:50%}
@@ -373,18 +390,16 @@ header .order{font-size:clamp(14px,1.08vw,20px);gap:.65em;padding-inline:1.55em}
   .story-links .text-link{font-size:clamp(14px,3.9vw,16px);gap:5px}
   #show{padding-block:56px}
   #show h2{max-width:15ch;margin:auto}
-  .scenes{display:flex;flex-direction:column;gap:27px;margin-top:30px}
-  .scenes article{display:grid;grid-template-columns:34% 1fr;gap:5%;align-items:center}
-  .scenes article:nth-child(3n+1){display:block}
-  .scenes article:nth-child(4){margin-top:14px}
-  .scenes .scene,.scenes article:nth-child(3n+2) .scene{aspect-ratio:2/3;border-radius:7px}
-  .scenes article:nth-child(3n+1) .scene{aspect-ratio:1.5}
+  .scenes{grid-template-columns:1fr;gap:26px;margin:32px auto 0;max-width:560px}
+  .scenes article{display:grid;grid-template-columns:35% minmax(0,1fr);gap:5%;align-items:center}
+  .scenes .scene,.scenes article:nth-child(3n+2) .scene{aspect-ratio:4/5;border-radius:9px}
+  .scenes article:first-child img{object-position:49% center}
   .scenes article:nth-child(3) img{object-position:31% 50%}
+  #technology img{object-position:53% center}
   .scenes article:nth-child(6) img{object-position:52% center}
-  .scenes h3{font-size:clamp(26px,6.7vw,38px);margin:0 0 9px;text-wrap:balance}
-  .scenes article:nth-child(3n+1) h3{font-size:clamp(30px,7.9vw,42px);margin-top:18px}
-  .scenes p{font-size:clamp(14px,3.75vw,17px);line-height:1.5}
-  .scene .icon{bottom:7px;right:7px;width:28px;height:28px}
+  .scenes h3{font-size:clamp(25px,6.6vw,35px);margin:0 0 8px;text-wrap:balance}
+  .scenes p{font-size:clamp(14px,3.8vw,17px);line-height:1.48}
+  .scene .icon{bottom:auto;top:6px;right:6px;width:28px;height:28px}
   .stage-end{margin-top:42px;padding-top:38px}
   .stage-end h3{font-size:clamp(31px,8.35vw,46px);line-height:1.08}
   .stage-end p{font-size:15px;margin-top:15px}
@@ -407,8 +422,7 @@ header .order{font-size:clamp(14px,1.08vw,20px);gap:.65em;padding-inline:1.55em}
   .motto{font-size:25px}
   .story-links{column-gap:13px}
   .story-links .text-link{font-size:13px}
-  .scenes article{grid-template-columns:31% 1fr}
-  .scenes h3{font-size:24px}
+  .scenes h3{font-size:clamp(21px,6.55vw,24px)}
   .scenes p{font-size:14px}
   .footer-inner .vk{font-size:13px}
 }

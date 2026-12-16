@@ -412,6 +412,55 @@ function lightTheForge() {
 }
 lightTheForge();
 
+// Show the two real frames once when this scene comes into view.
+// Both are also adjacent in the gallery, including when motion is disabled.
+function stageDrawings() {
+  const panel = $('#technology .scene');
+  const first = panel.getAttribute('href');
+  const next = panel.querySelector('.next-drawing').getAttribute('src');
+  const motion = $('.motion');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let inView = false, ready = false;
+  // Keep the gallery target in sync with what the browser actually rendered.
+  panel.addEventListener('animationstart', event => {
+    if (event.animationName === 'page-turn') panel.setAttribute('href', next);
+  });
+  panel.addEventListener('animationend', event => {
+    if (event.animationName === 'page-turn') panel.setAttribute('href', first);
+  });
+  function sync() {
+    const play = ready && inView && !document.hidden && !reduced.matches &&
+      !motion.classList.contains('paused') && !document.querySelector('dialog[open]');
+    panel.classList.toggle('turn', play);
+    if (!play) panel.setAttribute('href', first);
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .58;
+    sync();
+  }, {threshold: .58});
+  const changes = new MutationObserver(sync);
+  changes.observe(motion, {attributes:true, attributeFilter:['class']});
+  for (const dialog of document.querySelectorAll('dialog')) {
+    changes.observe(dialog, {attributes:true, attributeFilter:['open']});
+  }
+  reduced.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  // A fully clipped lazy image can stay unfetched, even with its card onscreen.
+  const prepare = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    prepare.disconnect();
+    const images = [...panel.querySelectorAll('img')];
+    for (const image of images) image.loading = 'eager';
+    Promise.all(images.map(image => image.decode())).then(() => {
+      ready = true;
+      sync();
+    }).catch(() => { /* Keep the still and gallery link. */ });
+  }, {rootMargin:'500px 0px'});
+  prepare.observe(panel);
+  observer.observe(panel);
+}
+if ('IntersectionObserver' in window) stageDrawings();
+
 // Reveal the stage photographs once, leaving the full content visible without JS.
 if ('IntersectionObserver' in window) {
   const entrance=new IntersectionObserver((entries,observer)=>{
