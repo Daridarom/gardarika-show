@@ -469,11 +469,11 @@ footer{background:#030712}
 .tableau img{aspect-ratio:inherit}
 #lights{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
 .tableau:after{content:"";position:absolute;pointer-events:none;inset:0;background:linear-gradient(to bottom,#04102a30,transparent 11% 89%,#050d21)}
+/* Let the title use the clear sky between the faces on each crop. */
+.prologue{display:block;width:25%;height:auto;top:10.45%;pointer-events:none;overflow:visible;filter:drop-shadow(0 2px 3px #010811)}
+.prologue .ember{filter:drop-shadow(0 0 11px #ff5b06a6)}
+.prologue .circuit{filter:drop-shadow(0 0 11px #06dfffab)}
 .prologue,.genre,.trailer{position:absolute;z-index:1;left:50%;transform:translate(-50%,-50%);white-space:nowrap;line-height:1;text-align:center}
-.prologue{top:12%;color:#ffe7b0;font:400 2.13cqw/1 Forum,Georgia,serif;text-transform:uppercase;letter-spacing:.18em;display:flex;align-items:center;text-shadow:0 0 16px #f4903580,0 1px 5px #030813}
-.prologue i{width:3.9em;height:1px;background:linear-gradient(90deg,transparent,#ffb047);color:#ffc669;position:relative;margin-right:.65em}
-.prologue i:last-child{transform:rotate(180deg);background:linear-gradient(90deg,transparent,#62e9ff);color:#9ffbff;margin:0 0 0 .45em}
-.prologue i:after{position:absolute;content:"";width:.23em;height:.23em;top:50%;right:0;transform:translateY(-50%) rotate(45deg);background:currentColor;box-shadow:0 0 .7em currentColor}
 .genre{top:21%;font-size:max(13px,1.18cqw);font-weight:500;letter-spacing:.025em;line-height:1.2;color:white;text-shadow:0 1px 8px #000}
 .trailer{display:inline-flex;align-items:center;justify-content:center;top:73.3%;font-size:max(14px,1.15cqw);height:3.45em;padding:0 1.65em;gap:.88em;color:#fff8e9;font-weight:700;border-radius:4em;border:1.5px solid transparent;background:linear-gradient(109deg,#43231e,#101531 39%,#0a2642 87%,#0f4962) padding-box,linear-gradient(106deg,#ff8420,#ffd88a 28%,#fff8cd 44%,#9eeaff 73%,#2ed2ff) border-box;box-shadow:0 4px 15px #02061be0,-9px 0 22px -6px #ff5f1875,9px 0 22px -6px #16cfff7d,inset 0 0 12px #fff2;transition:box-shadow .3s,transform .3s}
 .trailer svg{width:.9em;height:1em;color:#ffda8c;filter:drop-shadow(0 0 5px #ff821aab)}
@@ -509,24 +509,21 @@ footer{background:#030712}
 @media(min-width:2501px){.tableau{mask-image:linear-gradient(90deg,transparent,black 7% 93%,transparent)}}
 @media(max-width:1100px){
   .tableau{width:119%}
-  .prologue{font-size:2.4cqw}
   .trailer{height:3.16em;padding:0 1.45em}
   .rail{--count:3}
 }
 @media(max-width:920px){
   .tableau{width:127%}
-  .prologue{font-size:2.7cqw}
   .genre{font-size:1.45cqw}
   .motion{bottom:4px;right:6px}
 }
 @media(max-width:700px) and (min-height:521px),(max-width:539px){
   .tableau{width:min(100%,520px)}
+  .prologue{width:53%;top:5.35%}
   .tableau picture{aspect-ratio:941/1672}
   .tableau:after{background:linear-gradient(transparent 59%,#060d2266 65%,#050d21a6 79%,#050d21 87%)}
   .hero{margin-bottom:0}
   .tableau{margin-bottom:max(-141px,-27vw)}
-  .prologue{top:5.7%;font-size:6.25cqw;letter-spacing:.14em}
-  .prologue i{width:1.64em}
   .genre{top:64%;font-size:max(13px,3.92cqw);letter-spacing:.01em}
   .trailer{top:71.9%;height:3.42em;padding:0 1.75em;font-size:max(14px,4.1cqw)}
   .motion{right:7px;bottom:6px}
@@ -541,16 +538,15 @@ footer{background:#030712}
   .rail a{flex-basis:63%}
 }
 @media(max-width:374px){
-  .prologue{font-size:6.6cqw}
   .motto{font-size:26px;gap:8px}
 }
 @media(min-width:540px) and (max-height:520px) and (orientation:landscape){
   header .bar{min-height:68px}
   header .logo{height:68px;width:117px;padding:7px 0}
   .tableau{width:107%}
+  .prologue{width:26.5%;top:10%}
   .trailer{height:3em;font-size:clamp(12px,1.56vw,15px)}
   .genre{font-size:clamp(11px,1.65vw,16px)}
-  .prologue{font-size:clamp(17px,2.7vw,23px)}
 }
 @media(min-width:761px){
   .cast article:nth-child(2),.scenes article:nth-child(3n+2){--delay:85ms}

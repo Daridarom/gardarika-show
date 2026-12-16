@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#061026">
   <meta name="robots" content="noindex,follow">
   <link rel="canonical" href="https://daridarom.github.io/gardarika-show/neyronochka/">
-  <meta property="og:url" content="https://daridarom.github.io/gardarika-show/neyronochka/?v=5">
+  <meta property="og:url" content="https://daridarom.github.io/gardarika-show/neyronochka/?v=6">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Огонь и код. Кузнец Иван и Нейроночка">
@@ -23,7 +23,7 @@
   <link rel="icon" href="spark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/forum.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/manrope.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="site.css?v=5">
+  <link rel="stylesheet" href="site.css?v=6">
   <script defer src="site.js?v=5"></script>
 </head>
 <body id="top">
@@ -56,8 +56,65 @@
           <img src="images/night-wide.webp" width="1983" height="793" alt="" fetchpriority="high">
         </picture>
         <canvas id="lights" aria-hidden="true"></canvas>
-        <h1 id="title"><span class="prologue"><i aria-hidden="true"></i>Огонь и код<i aria-hidden="true"></i></span>
-          <span class="sr">Кузнец Иван и Нейроночка</span>
+        <h1 id="title">
+          <span class="sr">Огонь и код. Кузнец Иван и Нейроночка</span>
+          <!-- The lettering follows the approved playbill, scaled independently
+               of the portraits. Light edges keep its strokes legible on navy. -->
+          <svg class="prologue" viewBox="44 129 978 223" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="forge-type" x2="0" y2="1">
+                <stop stop-color="#fff5bb"/>
+                <stop offset=".23" stop-color="#ffbb40"/>
+                <stop offset=".53" stop-color="#ff7319"/>
+                <stop offset=".7" stop-color="#f6440c"/>
+                <stop offset=".92" stop-color="#ff9124"/>
+                <stop offset="1" stop-color="#ffdc71"/>
+              </linearGradient>
+              <linearGradient id="light-type" x2=".12" y2="1">
+                <stop stop-color="#fff"/>
+                <stop offset=".26" stop-color="#a8faff"/>
+                <stop offset=".62" stop-color="#39d7ff"/>
+                <stop offset=".84" stop-color="#059dd9"/>
+                <stop offset="1" stop-color="#77ffff"/>
+              </linearGradient>
+              <linearGradient id="flame-tail">
+                <stop stop-color="#ff681b"/>
+                <stop offset=".43" stop-color="#ffcc41"/>
+                <stop offset=".63" stop-color="#fff5ac"/>
+                <stop offset="1" stop-color="#ff7f0b"/>
+              </linearGradient>
+              <linearGradient id="fire-rim" x1="0" y1=".74" x2=".9" y2=".24">
+                <stop stop-color="#ffe778"/>
+                <stop offset=".45" stop-color="#ffd267"/>
+                <stop offset="1" stop-color="#ff8d18"/>
+              </linearGradient>
+            </defs>
+            <g stroke-linejoin="round" fill-rule="evenodd">
+              <g fill="url(#forge-type)" stroke="#ffdc85" stroke-width="2.6" class="ember">
+                <path d="M121 315C52 305 39 249 77 197C100 165 135 150 167 157C217 168 229 242 183 282C166 297 148 306 121 315ZM145 174C112 196 111 247 160 278C193 231 181 191 145 174Z"/>
+                <path d="M200 288Q211 281 213 270L226 205Q227 197 220 193L292 191L275 223H272Q276 201 254 202L241 269Q239 278 246 281Z"/>
+                <path d="M318 287C257 268 280 204 328 185C380 199 368 260 318 287ZM307 201C288 232 316 250 334 269C358 241 328 213 307 201Z"/>
+                <path d="M357 282Q365 275 366 263L374 205Q376 196 367 191L405 189Q398 195 398 204L395 226L423 226L426 203Q428 196 420 189L457 187Q450 193 449 204L440 264Q438 275 451 282H410Q418 275 418 266L422 236H394L389 269Q388 277 397 282Z"/>
+                <path d="M453 283Q462 276 462 266L466 204Q467 195 460 188L496 186Q490 194 490 204L489 220C516 210 541 227 536 250C530 279 504 286 453 283ZM488 226L485 279C519 271 520 227 488 226Z"/>
+              </g>
+              <g fill="url(#flame-tail)" stroke="#ffdc81" stroke-width="1.6">
+                <path d="M120 314C33 299 39 198 127 160L160 155C104 179 41 257 120 314Z" fill="url(#fire-rim)"/>
+                <path d="M82 220Q107 166 157 157Q136 166 121 181Q91 209 82 245Z" fill="#ffef93" opacity=".8" stroke="none"/>
+                <path d="M101 333C159 353 175 294 274 290C348 286 415 319 492 308Q513 305 529 282C504 341 378 319 311 308C232 293 215 338 154 344L172 335C145 343 122 343 101 333Z"/>
+                <path d="M497 316Q533 298 544 268Q541 304 497 316Z"/>
+              </g>
+              <path transform="translate(613 240) scale(.87) translate(-602 -240)" d="M555 283Q562 276 563 265L574 212Q576 204 568 199L603 198Q597 202 596 211L588 251L618 210Q620 203 615 198L648 197Q641 203 641 211L632 263Q631 273 638 277L604 278Q610 272 611 263L616 228L585 267Q584 274 588 278Z" fill="#ffebbc" stroke="#fff4d8" stroke-width="2"/>
+              <g transform="translate(22 0)" class="circuit" fill="url(#light-type)" stroke="#d3ffff" stroke-width="2.8">
+                <path d="M648 310Q660 301 663 283L681 205Q683 196 676 190L718 189Q710 195 709 207L703 232Q724 213 746 195Q754 190 773 191L758 210Q754 199 721 228Q728 228 739 244L760 279Q775 301 790 300L755 307Q744 300 730 276L710 245Q707 240 701 240L694 272Q692 282 700 288Z"/>
+                <path d="M793 292C741 267 755 214 817 185C883 207 853 272 793 292ZM794 201C770 228 798 254 825 273C844 247 813 211 794 201Z"/>
+                <path d="M832 310L841 274H854L893 209Q898 198 884 189L925 188Q922 199 928 213L951 271Q954 276 971 272Q959 314 931 325C954 285 922 278 881 282Q849 283 832 310ZM869 273L921 272L901 214Z"/>
+                <g fill="none" stroke="#54efff" stroke-linecap="round" stroke-width="5.6">
+                  <path d="M723 198L746 172H775M801 170H837L859 148L920 146M843 192L869 166L966 164"/>
+                  <circle cx="784" cy="172" r="8"/><circle cx="926" cy="146" r="6"/><circle cx="977" cy="164" r="9"/>
+                </g>
+              </g>
+            </g>
+          </svg>
         </h1>
         <p class="genre">Музыкальная сказка для всей семьи</p>
         <button type="button" class="trailer" data-play aria-haspopup="dialog">
