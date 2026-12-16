@@ -183,13 +183,16 @@ function showPhoto(index) {
   const next = new Image();
   next.src = slides[(current + 1) % slides.length].href;
 }
-for (const area of [rail, rowsBox]) {
+const scenes = $('.scenes');
+for (const area of [rail, rowsBox, scenes]) {
   area.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    slides = area === rail ? reel : area === scenes ? gallery : selection;
+    const index = slides.findIndex(photo => photo.href === link.href);
+    if (index < 0) return;
     event.preventDefault();
-    slides = area === rail ? reel : selection;
-    showPhoto(slides.indexOf(link));
+    showPhoto(index);
     viewer.showModal();
   });
 }

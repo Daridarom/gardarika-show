@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Огонь и код. Кузнец Иван и Нейроночка | Гардарика</title>
-  <meta name="description" content="В кузнице Ивана оживает искусственный интеллект. Музыкальный спектакль для всей семьи от творческого коллектива «Гардарика». Трейлер, герои и фотографии премьеры.">
+  <meta name="description" content="Музыкальная сказка для всей семьи. Хоровод, игра со зрителями и световое шоу в Нейромире. Трейлер, фотографии, афиша и билеты на спектакль «Гардарики».">
   <meta name="theme-color" content="#fff3dc">
   <meta name="robots" content="noindex,follow">
   <link rel="canonical" href="https://daridarom.github.io/gardarika-show/neyronochka/">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Огонь и код. Кузнец Иван и Нейроночка">
-  <meta property="og:description" content="Можно ли выковать живое сердце? Музыкальный спектакль для всей семьи от творческого коллектива «Гардарика».">
+  <meta property="og:description" content="Нейроночка знает всё о хороводе. Но что она почувствует, когда Иван пригласит её в круг? Музыкальная сказка «Гардарики» для всей семьи.">
   <meta property="og:image" content="https://daridarom.github.io/gardarika-show/neyronochka/images/share.jpg?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -20,11 +20,13 @@
   <link rel="icon" href="spark.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/forum.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/manrope.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="site.css?v=2">
-  <script defer src="site.js?v=2"></script>
+  <link rel="stylesheet" href="site.css?v=3">
+  <script defer src="site.js?v=3"></script>
 </head>
 <body id="top">
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ticket" viewBox="0 0 24 24"><path d="M2 5h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6Z"/><path d="M15 5v2m0 4v2m0 4v2"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
     <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
@@ -34,11 +36,11 @@
   <a class="skip" href="#about">К описанию спектакля</a>
   <header>
     <div class="bar wrap">
-      <a class="logo" href="#top" aria-label="Гардарика. К началу страницы"><img src="images/gardarika.webp" alt="Гардарика" width="310" height="208"></a>
+      <a class="logo" href="#top" aria-label="Гардарика. К началу страницы"><img class="brand-logo" src="../brand/gardarika-transparent.png" alt="Гардарика" width="1718" height="1151"></a>
       <nav id="nav" aria-label="По странице">
-        <a href="#about">О спектакле</a><a href="#heroes">Герои</a><a href="#photos">Фотографии</a><a href="#contacts">Контакты</a>
+        <a href="#about">О спектакле</a><a href="#heroes">Герои</a><a href="#show">Что на сцене</a><a href="#photos">Фотографии</a>
       </nav>
-      <a class="outline order" href="#contacts">Пригласить спектакль <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      <a class="order gold" href="#tickets"><svg class="icon" aria-hidden="true"><use href="#ticket"/></svg> Афиша и билеты</a>
       <button id="menu" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     </div>
   </header>
@@ -55,6 +57,7 @@
         Смотреть трейлер
       </button>
     </section>
+    <p class="motto wrap"><svg class="icon" aria-hidden="true"><use href="#star"/></svg><span>Сохраняя традиции, <em>созидаем будущее</em></span><svg class="icon" aria-hidden="true"><use href="#star"/></svg></p>
     <section id="photos" aria-label="Кадры премьеры">
       <div class="wrap">
         <div class="section-top">
@@ -90,54 +93,120 @@
     <section id="about" class="wrap story">
       <div class="copy">
         <span class="tag">О спектакле</span>
-        <h2>Можно ли выковать живое сердце?</h2>
-        <p>Однажды Мудрец приносит кузнецу Ивану свиток. Вскоре в кузнице среди огня и искр оживает искусственный интеллект по имени Нейроночка.</p>
-        <p>Она точно знает, что такое хоровод. Только почему людям так весело, когда они берутся за руки? Иван зовёт её в круг, а Нейроночка приглашает его в свой мир. Там за мгновение можно построить целый город из света.</p>
-        <p>В Нейромире их уже ждёт Тень. Она предлагает Ивану власть над людьми. Что выберет кузнец?</p>
-        <button class="text-link" data-play aria-haspopup="dialog">Смотреть трейлер <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <h2>Чего не знает Нейроночка?</h2>
+        <p>В кузнице Ивана оживает Нейроночка — искусственный интеллект. Она точно знает, что такое хоровод. Только почему всем так весело, когда они берутся за руки?</p>
+        <p>Иван протягивает ей руку, и вот уже Нейроночка кружится вместе со всеми. Теперь её очередь удивлять. В Нейромире она может за мгновение построить целый город из света.</p>
+        <p>Здесь друзей ждёт Тень. Она предлагает Ивану власть над людьми. Как поступит мастер?</p>
+        <div class="story-links">
+          <a class="text-link" href="#tickets">Афиша и билеты <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button class="text-link" data-play aria-haspopup="dialog">Смотреть трейлер</button>
+        </div>
       </div>
       <figure class="still">
         <img src="images/3413.webp" alt="Мудрец, Нейроночка и кузнец Иван на фоне пшеничного поля" loading="lazy" width="1440" height="960">
-        <figcaption>«Ты в ответе за то, что создашь»<small>Мудрец</small></figcaption>
+        <figcaption>«Я — инструмент, а мастер — ты»<small>Из песни Нейроночки</small></figcaption>
       </figure>
     </section>
     <section id="heroes" class="wrap">
       <div class="center">
-        <span class="tag">Действующие лица</span>
-        <h2>Герои сказки</h2>
+        <span class="tag">Знакомьтесь</span>
+        <h2>Главные герои</h2>
       </div>
       <div class="cast">
         <article>
           <img src="images/2192.webp" alt="Иван в вышитой рубахе с кузнечным молотом" loading="lazy" width="1033" height="1550">
-          <div><h3>Кузнец Иван</h3><p>Мастер, у которого железо принимает любую форму. Однажды ему предстоит решить, чему послужит его талант.</p></div>
+          <div><h3>Кузнец Иван</h3><p>Может выковать из железа всё, что задумает. Но однажды вместо привычного стука молота он слышит голос.</p></div>
         </article>
         <article>
           <img src="images/2209.webp" alt="Нейроночка в голубом платье с узором" loading="lazy" width="1033" height="1550">
-          <div><h3>Нейроночка</h3><p>Может создать город из света, но пока не умеет радоваться вместе с другими. Этому она учится у Ивана и зрителей.</p></div>
+          <div><h3>Нейроночка</h3><p>Знает ответы на тысячи вопросов. А вот каково это — смеяться, бояться и дружить — ей предстоит узнать вместе с Иваном.</p></div>
         </article>
         <article>
           <img src="images/2254.webp" alt="Тень в чёрном костюме с зеркальными гранями" loading="lazy" width="1033" height="1550">
-          <div><h3>Тень</h3><p>Встречает друзей в Нейромире. Уговаривает Ивана воспользоваться силой Нейроночки, чтобы подчинить себе людей.</p></div>
+          <div><h3>Тень</h3><p>Появляется, когда её совсем не ждут. Она знает, чем соблазнить Ивана и как поссорить друзей.</p></div>
         </article>
       </div>
     </section>
-    <section class="finale" id="contacts">
+    <section id="show" aria-labelledby="show-title">
       <div class="wrap">
-        <span class="tag">Творческий коллектив «Гардарика»</span>
-        <h2>Пригласить спектакль</h2>
-        <p>Хотите увидеть Ивана и Нейроночку на вашей сцене? Расскажите, в каком городе планируете показ, когда и сколько зрителей ждёте.</p>
-        <div class="actions">
-          <a class="gold" href="tel:+79990330688">+7 999 033-06-88</a>
-          <a class="outline" href="mailto:gardarikashow@bk.ru?subject=Показ%20спектакля%20«Кузнец%20Иван%20и%20Нейроночка»">Написать на почту <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <div class="center">
+          <span class="tag">Огонь и код</span>
+          <h2 id="show-title">Что вас ждёт на сцене</h2>
         </div>
-        <a class="mail" href="mailto:gardarikashow@bk.ru">gardarikashow@bk.ru</a>
+        <div class="scenes">
+          <article>
+            <a class="scene" href="images/2475.webp" aria-haspopup="dialog" aria-label="Иван и Нейроночка в кругу танцоров. Открыть фотографию">
+              <img src="images/2475.webp" alt="Иван и Нейроночка в кругу танцоров" loading="lazy" decoding="async" width="1440" height="960">
+              <svg class="icon" aria-hidden="true"><use href="#zoom"/></svg>
+            </a>
+            <div><h3>Современная и народная хореография</h3><p>Иван ведёт Нейроночку через «Золотые ворота». В Нейромире на смену хороводу приходит танец светящихся фигур.</p></div>
+          </article>
+          <article>
+            <a class="scene" href="images/3239.webp" aria-haspopup="dialog" aria-label="Артистка в алом платье в танце под звёздным небом. Открыть фотографию">
+              <img src="images/3239.webp" alt="Артистка в алом платье в танце под звёздным небом" loading="lazy" decoding="async" width="1033" height="1550">
+              <svg class="icon" aria-hidden="true"><use href="#zoom"/></svg>
+            </a>
+            <div><h3>Фланкировка</h3><p>Тень бросает Ивану вызов. В ответ на сцену вихрем вылетают танцовщицы в алых платьях.</p></div>
+          </article>
+          <article>
+            <a class="scene" href="images/2865.webp" aria-haspopup="dialog" aria-label="Светящиеся звёзды в руках танцоров. Открыть фотографию">
+              <img src="images/2865.webp" alt="Светящиеся звёзды в руках танцоров" loading="lazy" decoding="async" width="1440" height="960">
+              <svg class="icon" aria-hidden="true"><use href="#zoom"/></svg>
+            </a>
+            <div><h3>Световое шоу</h3><p>В темноте один за другим вспыхивают огни на костюмах, а в ладонях танцоров загораются звёзды.</p></div>
+          </article>
+          <article>
+            <a class="scene" href="images/3371.webp" aria-haspopup="dialog" aria-label="Сноп искр на экране за Иваном. Открыть фотографию">
+              <img src="images/3371.webp" alt="Сноп искр на экране за Иваном" loading="lazy" decoding="async" width="1440" height="960">
+              <svg class="icon" aria-hidden="true"><use href="#zoom"/></svg>
+            </a>
+            <div><h3>Шоу-эффекты</h3><p>Следите за молотом Ивана. Стоит ему ударить по наковальне, как за спиной кузнеца вспыхивает целый сноп искр.</p></div>
+          </article>
+          <article>
+            <a class="scene" href="images/2503.webp" aria-haspopup="dialog" aria-label="Иван поднимает улыбающуюся Нейроночку над сценой. Открыть фотографию">
+              <img src="images/2503.webp" alt="Иван поднимает улыбающуюся Нейроночку над сценой" loading="lazy" decoding="async" width="1333" height="2000">
+              <svg class="icon" aria-hidden="true"><use href="#zoom"/></svg>
+            </a>
+            <div><h3>Игра со зрителями</h3><p>Со сцены в зал летят подушки. Если одна из них окажется у вас, ловите и бросайте обратно!</p></div>
+          </article>
+          <article>
+            <a class="scene" href="images/3331.webp" aria-haspopup="dialog" aria-label="На экране над артистами загорается русский узор. Открыть фотографию">
+              <img src="images/3331.webp" alt="На экране над артистами загорается русский узор" loading="lazy" decoding="async" width="1440" height="960">
+              <svg class="icon" aria-hidden="true"><use href="#zoom"/></svg>
+            </a>
+            <div><h3>Живые декорации</h3><p>Берёзовая роща сменяется цифровым городом. Новейшие технологии помогают превратить строки кода в русский узор.</p></div>
+          </article>
+        </div>
+        <div class="stage-end"><svg class="icon" aria-hidden="true"><use href="#star"/></svg>
+          <span class="tag">Мудрость традиций</span>
+          <h3>А чему бы ты научил Нейроночку?</h3>
+          <p>Печь пироги по бабушкиному рецепту? Мастерить скворечники, как дедушка? По дороге из театра вспомните вместе с ребёнком, чему в вашей семье учат друг друга.</p>
+        </div>
+      </div>
+    </section>
+    <section id="tickets" class="wrap" aria-labelledby="ticket-title">
+      <div class="admit">
+        <img src="images/3538.webp" alt="Нейроночка и артисты с расписными флагами" width="1440" height="960" loading="lazy">
+        <div class="ticket-info">
+          <span class="tag">Всей семьёй в театр</span>
+          <h2 id="ticket-title">Афиша и билеты</h2>
+          <p>Хотите прийти с детьми? Чтобы узнать о ближайшем показе и начале продажи билетов, напишите нам и укажите свой город.</p>
+          <a class="gold" href="mailto:gardarikashow@bk.ru?subject=%D0%91%D0%B8%D0%BB%D0%B5%D1%82%D1%8B%20%D0%BD%D0%B0%20%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%20%C2%AB%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D1%86%20%D0%98%D0%B2%D0%B0%D0%BD%20%D0%B8%20%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BE%D1%87%D0%BA%D0%B0%C2%BB&amp;body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%82%D0%B8%D0%BC%20%D0%B2%D1%81%D0%B5%D0%B9%20%D1%81%D0%B5%D0%BC%D1%8C%D1%91%D0%B9%20%D0%BF%D0%BE%D0%BF%D0%B0%D1%81%D1%82%D1%8C%20%D0%BD%D0%B0%20%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%20%C2%AB%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D1%86%20%D0%98%D0%B2%D0%B0%D0%BD%20%D0%B8%20%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BE%D1%87%D0%BA%D0%B0%C2%BB.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%BA%D0%BE%D0%B3%D0%B4%D0%B0%20%D0%B1%D1%83%D0%B4%D0%B5%D1%82%20%D0%B1%D0%BB%D0%B8%D0%B6%D0%B0%D0%B9%D1%88%D0%B8%D0%B9%20%D0%BF%D0%BE%D0%BA%D0%B0%D0%B7%20%D0%B8%20%D0%B3%D0%B4%D0%B5%20%D0%BA%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%B1%D0%B8%D0%BB%D0%B5%D1%82%D1%8B%3F%0D%0A%0D%0A%D0%9D%D0%B0%D1%88%20%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%20%E2%80%94%20"><svg class="icon" aria-hidden="true"><use href="#ticket"/></svg> Спросить о билетах</a>
+          <a class="mail" href="mailto:gardarikashow@bk.ru">gardarikashow@bk.ru</a>
+        </div>
       </div>
     </section>
   </main>
-  <footer>
+  <footer id="contacts">
     <div class="wrap footer-inner">
-      <a class="logo" href="https://gardarikashow.ru/" aria-label="Сайт коллектива «Гардарика»" target="_blank" rel="noopener noreferrer"><img src="images/gardarika.webp" alt="Гардарика" width="310" height="208" loading="lazy"></a>
+      <a class="logo" href="https://gardarikashow.ru/" aria-label="Сайт коллектива «Гардарика»" target="_blank" rel="noopener noreferrer"><img class="brand-logo" src="../brand/gardarika-transparent.png" alt="Гардарика" width="1718" height="1151" loading="lazy"></a>
       <div class="credits">© Творческий коллектив «Гардарика»<br>Фотограф sokdeed</div>
+      <details class="tour">
+        <summary>Организаторам</summary>
+        <p>Пригласить спектакль в свой город</p>
+        <a href="tel:+79990330688">+7 999 033-06-88</a>
+        <a href="mailto:gardarikashow@bk.ru?subject=%D0%9F%D1%80%D0%B8%D0%B3%D0%BB%D0%B0%D1%81%D0%B8%D1%82%D1%8C%20%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D0%B0%D0%BA%D0%BB%D1%8C%20%C2%AB%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D1%86%20%D0%98%D0%B2%D0%B0%D0%BD%20%D0%B8%20%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BE%D1%87%D0%BA%D0%B0%C2%BB">gardarikashow@bk.ru</a>
+      </details>
       <a class="vk" href="https://vk.ru/ivan_i_neiro" target="_blank" rel="noopener noreferrer">
         <svg class="vk-icon" aria-hidden="true"><use href="#vk"/></svg>Группа спектакля ВКонтакте<svg class="icon" aria-hidden="true"><use href="#out"/></svg>
       </a>
