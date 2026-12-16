@@ -13,15 +13,17 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Огонь и код. Кузнец Иван и Нейроночка">
   <meta property="og:description" content="Нейроночка знает всё о хороводе. Но что она почувствует, когда Иван пригласит её в круг? Музыкальная сказка «Гардарики» для всей семьи.">
-  <meta property="og:image" content="https://daridarom.github.io/gardarika-show/neyronochka/images/share.jpg?v=2">
+  <meta property="og:image" content="https://daridarom.github.io/gardarika-show/neyronochka/images/share.jpg?v=4">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Афиша спектакля «Кузнец Иван и Нейроночка»">
   <link rel="icon" href="spark.svg" type="image/svg+xml">
+  <link rel="preload" href="images/illustration.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="fonts/play-title.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/forum.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="fonts/manrope.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="site.css?v=3">
-  <script defer src="site.js?v=3"></script>
+  <link rel="stylesheet" href="site.css?v=4">
+  <script defer src="site.js?v=4"></script>
 </head>
 <body id="top">
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -47,15 +49,59 @@
 
   <main>
     <section class="hero" aria-labelledby="title">
-      <h1 id="title" class="sr">Огонь и код. Кузнец Иван и Нейроночка</h1>
-      <picture>
-        <source media="(max-width: 760px)" srcset="images/afisha-mobile.webp?v=2" width="1080" height="1920">
-        <img src="images/afisha.webp?v=2" width="1920" height="768" alt="Гардарика. Огонь и код. Кузнец Иван и Нейроночка. Шоу-спектакль для всей семьи" fetchpriority="high">
-      </picture>
-      <button class="gold trailer" data-play aria-haspopup="dialog">
-        <svg viewBox="0 0 16 18" aria-hidden="true"><path fill="currentColor" d="M1 1.7A1.2 1.2 0 0 1 2.8.6l12 7.3a1.3 1.3 0 0 1 0 2.2l-12 7.3A1.2 1.2 0 0 1 1 16.3Z"/></svg>
-        Смотреть трейлер
-      </button>
+      <div class="front">
+        <svg class="ornament" viewBox="0 0 264 265" aria-hidden="true">
+          <clipPath id="sprig"><path d="M0 0H264V57L211 82L212 102L114 139L69 178L42 261H0Z"/></clipPath>
+          <image href="images/illustration.webp" width="1024" height="952" clip-path="url(#sprig)"/>
+        </svg>
+        <div class="bill">
+          <h1 id="title">
+            <span class="sr">Огонь и код. </span>
+            <svg class="wordmark" viewBox="41 134 955 213" aria-hidden="true">
+              <defs>
+                <clipPath id="letters">
+                  <path d="M41 249L55 206L105 153H215L219 165H758L841 135H996V330H859L780 320H284L243 346H42Z"/>
+                </clipPath>
+                <filter id="letter-shape" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" x="41" y="134" width="955" height="213">
+                  <feColorMatrix in="SourceGraphic" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -3.25 0 0 0 2.34" result="blue"/>
+                  <feColorMatrix in="SourceGraphic" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 -3 0 0 2.23" result="red"/>
+                  <feComposite in="red" in2="blue" operator="over" result="shape"/>
+                  <feComposite in="SourceGraphic" in2="shape" operator="in"/>
+                </filter>
+              </defs>
+              <image href="images/illustration.webp" width="1024" height="952" clip-path="url(#letters)" filter="url(#letter-shape)"/>
+            </svg>
+            Кузнец Иван<br>и Нейроночка
+          </h1>
+          <p>Шоу-спектакль для всей семьи</p>
+        </div>
+        <svg class="duo" viewBox="0 0 1024 620" role="img" aria-label="Иван в кузнице и Нейроночка с планшетом">
+          <defs>
+            <filter id="feather" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="9"/>
+            </filter>
+            <linearGradient id="left-fade">
+              <stop offset="0" stop-color="white" stop-opacity="0"/>
+              <stop offset=".15" stop-color="white"/>
+            </linearGradient>
+            <mask id="illustration-top">
+              <clipPath id="top-edge"><path d="M0 19L282 19L285 32L330 32L341 64L701 64L712 27L1024 27V620H0Z"/></clipPath>
+              <path fill="white" clip-path="url(#top-edge)" filter="url(#feather)" d="M-60 74 Q150 60 273 37 Q304 31 324 53 Q342 87 374 88 Q521 121 679 86 C706 84 699 60 732 50 Q783 28 829 43 Q918 12 1080 40 V690 H-60Z"/>
+            </mask>
+            <mask id="illustration-edge"><rect width="1024" height="620" fill="url(#left-fade)"/></mask>
+          </defs>
+          <g mask="url(#illustration-edge)">
+            <g mask="url(#illustration-top)"><image href="images/illustration.webp" width="1024" height="952" y="-330"/></g>
+          </g>
+        </svg>
+        <div class="front-links">
+          <button type="button" class="trailer" data-play aria-haspopup="dialog">
+            <svg viewBox="0 0 16 18" aria-hidden="true"><path fill="currentColor" d="M1 1.7A1.2 1.2 0 0 1 2.8.6l12 7.3a1.3 1.3 0 0 1 0 2.2l-12 7.3A1.2 1.2 0 0 1 1 16.3Z"/></svg>
+            Смотреть трейлер
+          </button>
+          <a class="explore" href="#show">Что на сцене <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
     </section>
     <p class="motto wrap"><svg class="icon" aria-hidden="true"><use href="#star"/></svg><span>Сохраняя традиции, <em>созидаем будущее</em></span><svg class="icon" aria-hidden="true"><use href="#star"/></svg></p>
     <section id="photos" aria-label="Кадры премьеры">

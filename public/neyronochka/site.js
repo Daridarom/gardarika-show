@@ -45,7 +45,7 @@ function backup() {
   video.controls = true;
   video.playsInline = true;
   video.setAttribute('aria-label', 'Трейлер спектакля');
-  video.poster = 'images/share.jpg?v=2';
+  video.poster = 'images/share.jpg?v=4';
   screenBox.replaceChildren(video);
   video.src = 'trailer.mp4';
   video.play().catch(() => { /* The browser may require a tap. */ });
