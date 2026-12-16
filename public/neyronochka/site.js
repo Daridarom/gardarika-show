@@ -45,7 +45,7 @@ function backup() {
   video.controls = true;
   video.playsInline = true;
   video.setAttribute('aria-label', 'Трейлер спектакля');
-  video.poster = 'images/share.jpg';
+  video.poster = 'images/share.jpg?v=2';
   screenBox.replaceChildren(video);
   video.src = 'trailer.mp4';
   video.play().catch(() => { /* The browser may require a tap. */ });
@@ -78,7 +78,7 @@ player.addEventListener('close', () => {
   screenBox.querySelector('video')?.pause();
   screenBox.replaceChildren();
 });
-for (const modal of [player, viewer]) {
+for (const modal of [player, viewer, $('#album')]) {
   modal.querySelector('.close').addEventListener('click', () => modal.close());
   modal.addEventListener('click', event => {
     if (event.target === modal) modal.close();
@@ -104,21 +104,95 @@ document.querySelectorAll('[data-shift]').forEach(button => button.addEventListe
   rail.scrollTo({left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
 }));
 
-function showPhoto(index) {
-  current = (index + photos.length) % photos.length;
-  const photo = photos[current];
-  const image = viewer.querySelector('img');
-  image.alt = photo.querySelector('img').alt;
-  image.src = photo.href;
-  viewer.querySelector('figcaption span').textContent = photo.dataset.title;
-  viewer.querySelector('figcaption small').textContent = (current + 1) + ' / ' + photos.length;
+const rowsBox = $('.grid');
+const panels = $('.panels');
+const album = $('#album');
+const gallery = [...rowsBox.querySelectorAll('a')];
+const picks = new Set(photos.map(a => a.href));
+const reel = [...photos, ...gallery.filter(a => !picks.has(a.href))];
+const filters = [...document.querySelectorAll('[data-filter]')];
+const photoBox = viewer.querySelector('img');
+let selection = gallery;
+let slides = reel;
+
+
+// Fill each row using the original aspect ratios. No faces or costumes cropped.
+function fitRows() {
+  const width = Math.max(0, Math.floor(rowsBox.getBoundingClientRect().width) - 1);
+  if (!width || !album.open) return;
+  const gap = parseFloat(getComputedStyle(rowsBox).gap);
+  const target = width < 650 ? width / 1.65 : Math.min(290,width / 3.65);
+  let row = [];
+  let units = 0;
+  function fit(last = false) {
+    const rowHeight = (width - (row.length - 1)*gap) / units;
+    const h = Math.min(rowHeight, last ? target * 1.22 : target * 1.54);
+    for (const [a, ratio] of row) {
+      a.style.width = Math.floor(h * ratio) + 'px';
+      a.style.height = Math.round(h) + 'px';
+    }
+    units = 0;
+    row = [];
+  }
+  for (const a of selection) {
+    const img = a.firstElementChild;
+    const ratio = Number(img.getAttribute('width'))/Number(img.getAttribute('height'));
+    if (row.length && (units + ratio/2)*target + row.length*gap > width) fit();
+    row.push([a,ratio]);
+    units += ratio;
+  }
+  if (row.length) fit(true);
 }
-photos.forEach((photo, index) => photo.addEventListener('click', event => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  showPhoto(index);
-  viewer.showModal();
-}));
+new ResizeObserver(fitRows).observe(rowsBox);
+function filterPhotos(scene = '') {
+  selection = gallery.filter(a => !scene || a.dataset.scene === scene);
+  gallery.forEach(a => a.hidden = !selection.includes(a));
+  filters.forEach(btn => btn.setAttribute('aria-pressed',String(btn.dataset.filter === scene)));
+  $('.total').textContent = selection.length;
+  panels.scrollTop = 0;
+  fitRows();
+}
+filters.forEach(btn => btn.addEventListener('click', () => filterPhotos(btn.dataset.filter)));
+function openGrid(active) {
+  if (!album.open) {
+    album.showModal();
+    filterPhotos();
+  }
+  if (active) {
+    const link = selection.find(a => a.href === active.href);
+    if (link) {
+      link.focus({preventScroll:true});
+      link.scrollIntoView({block:'center',behavior:'instant'});
+    }
+  }
+}
+document.querySelectorAll('.collection').forEach(btn => btn.addEventListener('click', () => openGrid()));
+$('.back-grid').addEventListener('click', () => {
+  const active = slides[current];
+  viewer.close();
+  openGrid(active);
+});
+
+function showPhoto(index) {
+  current = (index + slides.length) % slides.length;
+  const item = slides[current];
+  photoBox.alt = item.querySelector('img').alt;
+  photoBox.src = item.href;
+  viewer.querySelector('figcaption span').textContent = item.dataset.title || photoBox.alt;
+  viewer.querySelector('figcaption small').textContent = (current + 1) + ' / ' + slides.length;
+  const next = new Image();
+  next.src = slides[(current + 1) % slides.length].href;
+}
+for (const area of [rail, rowsBox]) {
+  area.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    slides = area === rail ? reel : selection;
+    showPhoto(slides.indexOf(link));
+    viewer.showModal();
+  });
+}
 viewer.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
   showPhoto(current + Number(button.dataset.step));
 }));
@@ -138,18 +212,3 @@ viewer.addEventListener('touchend', event => {
   touchStart = null;
 }, {passive:true});
 
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  for (let i = 0; i < 38; i++) {
-    const spark = document.createElement('i');
-    if (i % 2) spark.className = 'cool';
-    spark.style.cssText = 'left:' + ((i % 2 ? 68 : 6) + Math.random() * 25) + '%;top:' +
-      (50 + Math.random() * 41) + '%;animation-duration:' + (3 + Math.random() * 6) +
-      's;animation-delay:-' + Math.random() * 9 + 's';
-    $('.glints').append(spark);
-  }
-}
-
-// Hide the temporary album link once the photographer's hosting period ends.
-if (Date.now() >= Date.parse('2027-01-15T00:00:00+03:00')) {
-  $('.rail-base a').remove();
-}
