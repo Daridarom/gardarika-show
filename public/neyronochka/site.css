@@ -186,7 +186,7 @@ dialog .circle{border-color:#ffe0ac7a;color:white;background:#09101ebf;z-index:2
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 .screen{position:relative}
-.screen.waiting::after{content:"Загрузка трейлера…";display:grid;place-items:end center;padding-bottom:5%;position:absolute;inset:0;background:linear-gradient(transparent 46%,#061023da),url(images/share.jpg?v=5) center/cover;color:#fff4db;font-size:clamp(14px,1.3vw,20px);pointer-events:none}
+.screen.waiting::after{content:"Загрузка трейлера…";display:grid;place-items:end center;padding-bottom:5%;position:absolute;inset:0;background:linear-gradient(transparent 46%,#061023da),url(images/share.jpg?v=7) center/cover;color:#fff4db;font-size:clamp(14px,1.3vw,20px);pointer-events:none}
 :root{--paper:#050d21;--ink:#f7fbff;--rust:#ffce85;--rule:#8dbfff50;--base:var(--paper);--milk:#fff3dd;--light:var(--ink);--gold:var(--rust);--line:var(--rule);--body:#d3dff7}
 body{background:var(--paper)}
 :focus-visible{outline-color:var(--rust)}
@@ -298,7 +298,7 @@ header .order{font-size:clamp(14px,1.08vw,20px);gap:.65em;padding-inline:1.55em}
 .order .icon,.ticket-info .gold .icon{width:1.42em;height:1.42em;transform:rotate(-13deg);stroke-width:1.65}
 .motto{display:flex;align-items:center;justify-content:center;text-align:center;gap:clamp(14px,1.9vw,40px);margin-top:clamp(58px,4.7vw,100px);font:400 clamp(31px,2.88vw,54px)/1.08 Forum,Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
 .motto em{color:var(--rust);font-style:normal}
-.motto svg{color:#bf8b45;width:.6em;height:.6em}
+.motto svg{flex:none;width:1.28em;height:1.28em}
 #photos{padding-top:clamp(36px,3.8vw,72px)}
 .story-links{display:flex;flex-wrap:wrap;gap:8px 26px}
 .story-links .text-link{padding-block:7px;border-color:#ffbe6166;font-weight:700}
@@ -469,6 +469,12 @@ footer{background:#030712}
 .tableau img{aspect-ratio:inherit}
 #lights{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
 .tableau:after{content:"";position:absolute;pointer-events:none;inset:0;background:linear-gradient(to bottom,#04102a30,transparent 11% 89%,#050d21)}
+/* The same branch frames the lettering and forms the four-part motif below. */
+.fire{fill:url(#gold-leaf);stroke:#ffcf77;--glint:#ff6b1875}
+.ice{fill:url(#ice-leaf);stroke:#a8ffff;--glint:#17d6ff80}
+.vine{position:absolute;pointer-events:none;top:3.9%;width:7.25%;height:auto;overflow:visible;filter:drop-shadow(0 1px 2px #030816) drop-shadow(0 0 5px var(--glint))}
+.vine.fire{right:63.6%}
+.vine.ice{left:63.6%;transform:scaleX(-1)}
 /* Let the title use the clear sky between the faces on each crop. */
 .prologue{display:block;width:25%;height:auto;top:10.45%;pointer-events:none;overflow:visible;filter:drop-shadow(0 2px 3px #010811)}
 .prologue .ember{filter:drop-shadow(0 0 11px #ff5b06a6)}
@@ -481,8 +487,7 @@ footer{background:#030712}
 .motion svg{width:36px;height:36px;padding:9px;border-radius:50%;border:1px solid #fff6;background:#020c20a6}
 .motion[hidden],.motion:not(.paused) path:last-child,.motion.paused path:first-child{display:none}
 .motto{margin-top:clamp(22px,2.1vw,53px);color:#ffdaa0;line-height:1.18}
-.motto svg{color:#ffba53;filter:drop-shadow(0 0 6px #ff7b32bf)}
-.motto svg:last-child{color:#82e8ff;filter:drop-shadow(0 0 6px #39c7ffbf)}
+.motto svg:first-child{transform:scaleX(-1)}.motto svg{filter:drop-shadow(0 0 5px var(--glint))}
 .motto em{color:#9defff}
 #photos{padding-top:clamp(38px,3.8vw,72px);overflow:hidden}
 .rail{--count:4}
@@ -519,6 +524,9 @@ footer{background:#030712}
 }
 @media(max-width:700px) and (min-height:521px),(max-width:539px){
   .tableau{width:min(100%,520px)}
+  .vine{width:21%;top:1%}
+  .vine.fire{right:78%}
+  .vine.ice{left:78%}
   .prologue{width:53%;top:5.35%}
   .tableau picture{aspect-ratio:941/1672}
   .tableau:after{background:linear-gradient(transparent 59%,#060d2266 65%,#050d21a6 79%,#050d21 87%)}
@@ -528,7 +536,8 @@ footer{background:#030712}
   .trailer{top:71.9%;height:3.42em;padding:0 1.75em;font-size:max(14px,4.1cqw)}
   .motion{right:7px;bottom:6px}
   .motion svg{width:32px;height:32px;padding:8px}
-  .motto{margin-top:7px;gap:12px}
+  .motto{margin-top:7px;gap:10px;width:calc(100% - 24px)}
+  .motto svg{width:1.28em;height:1.28em}
   .motto em{display:block}
   #photos{padding-top:36px}
   .rail a{flex-basis:83%}
@@ -538,7 +547,7 @@ footer{background:#030712}
   .rail a{flex-basis:63%}
 }
 @media(max-width:374px){
-  .motto{font-size:26px;gap:8px}
+  .motto{font-size:clamp(22px,7vw,26px);gap:8px}
 }
 @media(min-width:540px) and (max-height:520px) and (orientation:landscape){
   header .bar{min-height:68px}
