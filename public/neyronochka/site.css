@@ -174,7 +174,7 @@ dialog .circle{border-color:#ffe0ac7a;color:white;background:#09101ebf;z-index:2
   .vk .icon{display:none}
 }
 @media(max-height:500px) and (orientation:landscape){
-  .frame{width:min(85vw,calc((100dvh - 16px)*16/9))}
+  .frame{width:min(calc(100vw - 106px - 2 * max(env(safe-area-inset-left),env(safe-area-inset-right))),calc((100dvh - 16px)*16/9))}
   .frame .close{top:0;right:-49px}
   #viewer figure{width:73vw;margin:0}
   #viewer figure img{max-height:74dvh}
@@ -579,3 +579,9 @@ footer{background:#030712}
   .enter-stage{animation:appear .72s cubic-bezier(.16,.76,.32,1) var(--delay,0ms) backwards}
   @keyframes appear{from{opacity:.42;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
 }
+
+.ticket-info .mail{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;user-select:text}
+.mail .icon{width:17px;height:17px}
+.copy-status:not(:empty){display:block;font-size:14px;margin-top:6px}
+#viewer figure img{background:var(--preview,none) center/contain no-repeat}
+.screen .retry{position:absolute;inset:0;margin:auto;background:#102240;color:white;border:1px solid var(--gold);border-radius:24px;width:fit-content;height:48px;padding:0 20px}

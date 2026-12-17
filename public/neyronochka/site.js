@@ -20,6 +20,23 @@ document.addEventListener('keydown', event => {
 });
 matchMedia('(max-width:920px)').addEventListener('change', () => showMenu(false));
 
+const copy = $('.ticket-info .mail');
+copy.addEventListener('click', async () => {
+  const status = $('.copy-status');
+  try {
+    await navigator.clipboard.writeText(copy.textContent.trim());
+    status.textContent = 'Адрес скопирован';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(copy.firstChild);
+    const selection = getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent = 'Выделенный адрес можно скопировать вручную';
+  }
+  setTimeout(() => { status.textContent = ''; }, 3500);
+});
+
 const player = $('#player');
 const screenBox = $('.screen');
 const viewer = $('#viewer');
@@ -47,12 +64,23 @@ function backup() {
   video.setAttribute('aria-label', 'Трейлер спектакля');
   video.poster = 'images/share.jpg?v=7';
   screenBox.replaceChildren(video);
+  video.addEventListener('error', () => {
+    if (!video.isConnected) return;
+    const retry = document.createElement('button');
+    retry.className = 'retry';
+    retry.textContent = 'Повторить загрузку';
+    retry.onclick = () => loadTrailer(false);
+    screenBox.replaceChildren(retry);
+  });
   video.src = 'trailer.mp4';
   video.play().catch(() => { /* The browser may require a tap. */ });
 }
 window.addEventListener('message', e => {
   if (!currentFrame || e.source !== currentFrame.contentWindow || e.origin !== vkOrigin) return;
-  const message = e.data;
+  let message = e.data;
+  if (typeof message === 'string') {
+    try { message = JSON.parse(message); } catch { return; }
+  }
   if (!message || typeof message !== 'object') return;
   if (message.event === 'error' || message.state === 'error') {
     backup();
@@ -61,29 +89,61 @@ window.addEventListener('message', e => {
     stopTimer();
   }
 });
-function loadTrailer() {
+function loadTrailer(push = true) {
+  stopTimer();
+  if (!player.open) present(player, push);
   screenBox.replaceChildren($('#vk-video').content.cloneNode(true));
   currentFrame = screenBox.querySelector('iframe');
   currentFrame.addEventListener('load', event => {
     if (event.target === currentFrame) currentFrame.contentWindow.postMessage({method:'init'}, vkOrigin);
   });
   screenBox.classList.add('waiting');
-  player.showModal();
-  timer = setTimeout(backup, 7200);
+  timer = setTimeout(backup, 4500);
 }
-document.querySelectorAll('[data-play]').forEach(button => button.addEventListener('click', loadTrailer));
-player.addEventListener('close', () => {
+document.querySelectorAll('[data-play]').forEach(button => button.addEventListener('click', () => loadTrailer()));
+function unloadTrailer() {
   stopTimer();
   currentFrame = null;
   screenBox.querySelector('video')?.pause();
   screenBox.replaceChildren();
-});
-for (const modal of [player, viewer, $('#album')]) {
-  modal.querySelector('.close').addEventListener('click', () => modal.close());
+}
+
+// Keep a single history entry per open layer, never one per photograph.
+const layers = [player, $('#album'), viewer];
+const stateFor = modal => ({showLayer:modal.id, grid:$('#album').open});
+function present(modal, push = true) {
+  modal.showModal();
+  if (push) history.pushState(stateFor(modal), '');
+}
+function hide(modal) {
+  if (modal === player) unloadTrailer();
+  modal.close();
+}
+function dismiss(modal) {
+  if (history.state?.showLayer === modal.id) history.back();
+  else hide(modal);
+}
+for (const modal of layers) {
+  modal.querySelector('.close').addEventListener('click', () => dismiss(modal));
+  modal.addEventListener('cancel', event => {
+    event.preventDefault();
+    dismiss(modal);
+  });
   modal.addEventListener('click', event => {
-    if (event.target === modal) modal.close();
+    if (event.target === modal) dismiss(modal);
   });
 }
+window.addEventListener('popstate', ({state}) => {
+  const id = state?.showLayer;
+  for (const modal of [...layers].reverse()) {
+    if (modal.open && modal.id !== id && !(modal === album && state?.grid)) hide(modal);
+  }
+  if (state?.grid && !album.open) openGrid(null, false);
+  if (id === 'viewer' && !viewer.open) present(viewer, false);
+  if (id === 'player' && !player.open) loadTrailer(false);
+});
+// On reload no dialog is open, even if the previous page had one.
+if (history.state?.showLayer) history.replaceState(null, '');
 
 function updateMeter() {
   const size = rail.clientWidth / rail.scrollWidth;
@@ -153,9 +213,9 @@ function filterPhotos(scene = '') {
   fitRows();
 }
 filters.forEach(btn => btn.addEventListener('click', () => filterPhotos(btn.dataset.filter)));
-function openGrid(active) {
+function openGrid(active, push = true) {
   if (!album.open) {
-    album.showModal();
+    present(album, push);
     filterPhotos();
   }
   if (active) {
@@ -169,17 +229,30 @@ function openGrid(active) {
 document.querySelectorAll('.collection').forEach(btn => btn.addEventListener('click', () => openGrid()));
 $('.back-grid').addEventListener('click', () => {
   const active = slides[current];
-  viewer.close();
-  openGrid(active);
+  if (album.open) {
+    window.addEventListener('popstate', () => openGrid(active), {once:true});
+    dismiss(viewer);
+  } else {
+    hide(viewer);
+    openGrid(active, false);
+    history.replaceState(stateFor(album), '');
+  }
 });
 
 function showPhoto(index) {
   current = (index + slides.length) % slides.length;
   const item = slides[current];
   photoBox.alt = item.querySelector('img').alt;
+  const thumb = item.querySelector('img').src;
+  photoBox.style.setProperty('--preview', 'url("' + thumb + '")');
+  photoBox.onerror = () => {
+    photoBox.onerror = null;
+    photoBox.src = thumb;
+  };
   photoBox.src = item.href;
   viewer.querySelector('figcaption span').textContent = item.dataset.title || photoBox.alt;
   viewer.querySelector('figcaption small').textContent = (current + 1) + ' / ' + slides.length;
+  if (navigator.connection?.saveData || slides.length < 2) return;
   const next = new Image();
   next.src = slides[(current + 1) % slides.length].href;
 }
@@ -193,7 +266,7 @@ for (const area of [rail, rowsBox, scenes]) {
     if (index < 0) return;
     event.preventDefault();
     showPhoto(index);
-    viewer.showModal();
+    present(viewer);
   });
 }
 viewer.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
